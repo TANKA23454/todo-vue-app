@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список дел на Vue.js</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="container">
+      <h1>📋 Список дел</h1>
+      
+      <!-- Форма добавления -->
+      <div class="add-task">
+        <input 
+          type="text" 
+          v-model="newTask" 
+          @keyup.enter="addTask"
+          placeholder="Добавить новую задачу..."
+        >
+        <button @click="addTask" :disabled="!newTask.trim()">➕ Добавить</button>
+      </div>
+      
+      <!-- Фильтры -->
+      <div class="filters">
+        <button 
+          v-for="filter in filters" 
+          :key="filter"
+          @click="currentFilter = filter"
+          :class="{ active: currentFilter === filter }"
+        >
+          {{ filter }}
+        </button>
+      </div>
+      
+      <!-- Список задач -->
+      <ul class="task-list">
+        <li 
+          v-for="task in filteredTasks" 
+          :key="task.id"
+          :class="{ completed: task.completed }"
+        >
+          <input type="checkbox" v-model="task.completed">
+          <span>{{ task.text }}</span>
+          <button @click="deleteTask(task.id)" class="delete-btn">✕</button>
+        </li>
+      </ul>
+      
+      <!-- Статистика -->
+      <div class="stats">
+        <p>Всего: {{ tasks.length }} | Выполнено: {{ completedCount }}</p>
+        <button v-if="tasks.length > 0" @click="clearCompleted" class="clear-btn">
+          🗑️ Очистить выполненные
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
